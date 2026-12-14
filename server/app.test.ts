@@ -35,7 +35,7 @@ describe("entries API", () => {
     for (const date of ["2026-01-12", "2026-01-05", "2026-01-20"]) {
       await request(app).post("/api/entries").send({ ...valid, date });
     }
-    const res = await request(app).get("/api/entries?from=2026-01-10&to=2026-01-31");
+    const res = await request(app).get("/api/entries?from=2026-01-12&to=2026-01-20");
     expect(res.body.map((e: { date: string }) => e.date)).toEqual(["2026-01-12", "2026-01-20"]);
   });
 

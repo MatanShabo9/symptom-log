@@ -12,7 +12,7 @@ export function SeverityChart({ entries }: { entries: Entry[] }) {
 
   return (
     <div style={{ width: "100%", height: 280 }}>
-      <ResponsiveContainer>
+      <ResponsiveContainer minWidth={0}>
         <LineChart data={data} margin={{ top: 8, right: 16, bottom: 0, left: -16 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
           <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} fontSize={12} />

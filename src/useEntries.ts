@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, type DateRange } from "./api";
 import type { Entry, NewEntry } from "./types";
 
@@ -40,5 +40,10 @@ export function useEntries(range?: DateRange) {
     setEntries((prev) => prev.filter((e) => e.id !== id));
   }, []);
 
-  return { entries, loading, error, add, remove };
+  const visibleEntries = useMemo(
+    () => entries.filter((entry) => (!from || entry.date >= from) && (!to || entry.date <= to)),
+    [entries, from, to]
+  );
+
+  return { entries: visibleEntries, loading, error, add, remove };
 }

@@ -9,7 +9,7 @@ A small full-stack app for logging symptoms and seeing how they change over time
 - Log a symptom with a date, severity (1-10) and optional notes
 - Line chart of severity over time, one line per symptom (Recharts)
 - Summary cards: total entries, average severity, most frequent symptom, entries in the last 7 days
-- Filter everything by symptom, delete entries
+- Filter the chart, summary, and history by symptom and date; delete entries
 - Server-side validation, so bad input is rejected even if someone skips the UI
 
 ## Stack
@@ -72,10 +72,11 @@ The Express app is built by `createApp(store)` so tests can run it against an in
 
 ## Possible next steps
 
-- Date range picker using the existing `from` / `to` params
 - Edit entries
 - Export to CSV
 
 ## Background
 
 An AI coding assistant created the starter app, including the React client, Express API, tests, and documentation. The starter was imported as a single commit.
+
+Matan Shabo added date-range filtering: the React date inputs, the hook that reloads entries when the range changes, and the API client that sends the bounds to the existing server endpoint. An AI coding assistant added tests and follow-up fixes for keyboard focus, out-of-range entries after saving, and the chart layout on mobile.

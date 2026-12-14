@@ -33,39 +33,39 @@ export default function App() {
       </header>
 
       {error && <p role="alert" className="error">Could not load entries: {error}</p>}
+      <div className="toolbar">
+        <label>
+          Symptom{" "}
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option value="all">All</option>
+            {uniqueSymptoms(entries).map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          From{" "}
+          <input
+            type="date"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </label>
+
+        <label>
+          To{" "}
+          <input
+            type="date"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+          />
+        </label>
+      </div>
       {loading ? (
         <p>Loading...</p>
       ) : (
         <>
-          <div className="toolbar">
-            <label>
-              Symptom{" "}
-              <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                <option value="all">All</option>
-                {uniqueSymptoms(entries).map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              From{" "}
-              <input
-                type="date"
-                value={from}
-                onChange={(e) => setFrom(e.target.value)}
-              />
-            </label>
-
-            <label>
-              To{" "}
-              <input
-                type="date"
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-              />
-            </label>
-          </div>
           <SummaryCards summary={summary} />
           <section className="card">
             <h2>Severity over time</h2>
