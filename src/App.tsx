@@ -7,11 +7,23 @@ import { summarize, uniqueSymptoms } from "./lib/stats";
 import { useEntries } from "./useEntries";
 
 export default function App() {
-  const { entries, loading, error, add, remove } = useEntries();
   const [filter, setFilter] = useState("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
 
-  const visible = useMemo(() => (filter === "all" ? entries : entries.filter((e) => e.symptom === filter)), [entries, filter]);
-  const summary = useMemo(() => summarize(visible, new Date().toISOString().slice(0, 10)), [visible]);
+  const { entries, loading, error, add, remove } = useEntries({
+    from: from || undefined,
+    to: to || undefined,
+  });
+
+  const visible = useMemo(
+    () => (filter === "all" ? entries : entries.filter((e) => e.symptom === filter)),
+    [entries, filter]
+  );
+  const summary = useMemo(
+    () => summarize(visible, new Date().toISOString().slice(0, 10)),
+    [visible]
+  );
 
   return (
     <main className="container">
@@ -34,6 +46,24 @@ export default function App() {
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
+            </label>
+
+            <label>
+              From{" "}
+              <input
+                type="date"
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+              />
+            </label>
+
+            <label>
+              To{" "}
+              <input
+                type="date"
+                value={to}
+                onChange={(e) => setTo(e.target.value)}
+              />
             </label>
           </div>
           <SummaryCards summary={summary} />

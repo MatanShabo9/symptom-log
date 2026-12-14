@@ -1,5 +1,10 @@
 import type { Entry, NewEntry } from "./types";
 
+export interface DateRange {
+  from?: string;
+  to?: string;
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   if (!res.ok) {
@@ -10,7 +15,13 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  list: () => request<Entry[]>("/api/entries"),
+  list: (range?: DateRange) => {
+    const params = new URLSearchParams();
+    if (range?.from) params.set("from", range.from);
+    if (range?.to) params.set("to", range.to);
+    const qs = params.toString();
+    return request<Entry[]>(qs ? `/api/entries?${qs}` : "/api/entries");
+  },
   create: (entry: NewEntry) =>
     request<Entry>("/api/entries", {
       method: "POST",

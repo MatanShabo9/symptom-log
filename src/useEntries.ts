@@ -1,23 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "./api";
+import { api, type DateRange } from "./api";
 import type { Entry, NewEntry } from "./types";
 
-export function useEntries() {
+export function useEntries(range?: DateRange) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const from = range?.from;
+  const to = range?.to;
+
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setError(null);
     api
-      .list()
-      .then((data) => !cancelled && setEntries(data))
-      .catch((e: Error) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setLoading(false));
+      .list({ from, to })
+      .then((data) => {
+        if (!cancelled) setEntries(data);
+      })
+      .catch((e: Error) => {
+        if (!cancelled) setError(e.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [from, to]);
 
   const add = useCallback(async (input: NewEntry) => {
     const created = await api.create(input);
